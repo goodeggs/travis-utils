@@ -39,7 +39,7 @@ blessed_version () {
     git-crypt)
       echo 0.6.0 ;;
     ranch)
-      echo 10.14.0 ;;
+      echo 10.15.0 ;;
     packer)
       echo 1.0.3 ;;
     direnv)
