@@ -14,7 +14,8 @@ commit=${BUILDKITE_COMMIT:-$ECRU_COMMIT}
 deploy_to_s3 () {
   bucket=$1
   aws s3 cp --acl public-read --cache-control public,max-age=31536000 build s3://${bucket}/ --recursive --exclude "index.html"
-  aws s3 cp --acl public-read --cache-control public,max-age=31536000 build/index.html s3://${bucket}/
+  # index.html keeps its name across deploys, so a CDN must revalidate it or it serves the old app
+  aws s3 cp --acl public-read --cache-control no-cache build/index.html s3://${bucket}/
 }
 
 # Write version.js
